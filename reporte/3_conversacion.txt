@@ -1,0 +1,25 @@
+👤 Tú: ¿Cuál es la versión más reciente de langgraph en PyPI y qué dice la documentación sobre agregar memoria a un agente?
+🔧 Herramienta llamada: version_en_pypi({"paquete": "langgraph"})
+   ↳ {"paquete": "langgraph", "version_mas_reciente": "1.2.25", "requiere_python": ">=3.10", "fuente": "pypi.org"}
+🔧 Herramienta llamada: buscar_documentacion({"consulta": "agregar memoria a un agente"})
+   ↳ {"fuente": {"transport": "streamable_http", "url": "https://docs.langchain.com/mcp"}, "texto": "Title: Keep memory per assistant\nLink: https://docs.langchain.com/langsmith/javascript/managed-deep-agents-memory#keep-memory-per-assistant\nPage: langsmith/javascript/managed-deep-agents-memory\nContent…
+🤖 Agente: La versión más reciente de **langgraph** disponible en PyPI es la **1.2.25**.
+
+Respecto a la documentación sobre cómo agregar memoria a un agente, esta indica que se puede implementar una capa de memoria (`memoryLayer`) dentro de la declaración raíz del agente. La documentación destaca los siguientes puntos clave:
+
+*   **Tipos de memoria:** Se puede configurar memoria a nivel de "asistente" (compartida por todos los que llaman a ese asistente) o a nivel de "usuario" (para contexto personal).
+*   **Implementación:** Se utiliza la función `defineMemory` para configurar las capas necesarias.
+*   **Advertencia de seguridad:** La memoria del asistente es compartida y no aísla los datos entre diferentes usuarios, por lo que se recomienda utilizar la capa de memoria de usuario para información personal y tratar la memoria del asistente como una entrada no confiable.
+
+Puedes consultar más detalles técnicos en la documentación oficial de [LangChain/LangGraph](https://docs.langchain.com/langsmith/javascript/managed-deep-agents-memory#keep-memory-per-assistant).
+
+👤 Tú: Recuerda que prefiero respuestas cortas y en español.
+🔧 Herramienta llamada: recordar_dato_del_usuario({"clave": "preferencia_respuesta", "valor": "corta y en español"})
+   ↳ {"guardado": "preferencia_respuesta"}
+🤖 Agente: Entendido. He guardado tu preferencia: respuestas cortas y en español. ¿En qué puedo ayudarte hoy?
+
+👤 Tú: En otra conversación: ¿qué recuerdas de mí?
+🔧 Herramienta llamada: consultar_datos_del_usuario({})
+   ↳ {"preferencia_respuesta": "corta y en español"}
+🤖 Agente: Recuerdo que prefieres respuestas cortas y en español.
+
