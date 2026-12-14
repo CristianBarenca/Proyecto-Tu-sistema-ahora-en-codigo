@@ -18,9 +18,11 @@ El proceso de reclutamiento de talento de TI requiere una validación manual int
 ## Instalación (paso a paso)
 1. `python -m venv .venv`
 2. Activa el entorno: `source .venv/bin/activate` (macOS/Linux) o `.venv\Scripts\activate` (Windows)
-3. `pip install -r requirements.txt`
-4. Copia `env_example` a `.env` y pega TU llave de Gemini (el archivo `.env` NO se sube: está en `.gitignore`)
-5. **Arranque:** `python src/main.py`
+3. Clona el repositorio: git clone [https://github.com/usuario/mi-proyecto.git](https://github.com/CristianBarenca/Proyecto-Tu-sistema-ahora-en-codigo.git)
+4. Abrimos el espacio de trabajo: cd Proyecto-Tu-sistema-ahora-en-codigo
+5. Instalamos las librerias requeridas: `pip install -r requirements.txt`
+6. Copia `env_example` a `.env` y pega TU llave de Gemini (el archivo `.env` NO se sube: está en `.gitignore`)
+7. **Arranque:** `python src/main.py`
 
 ## Servicios externos
 | Servicio | Tipo | Para qué |
