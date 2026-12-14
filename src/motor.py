@@ -41,7 +41,7 @@ class Estado(TypedDict, total=False):
 
 def _crear_ollama():
     return ChatOllama(
-        model=os.environ.get("OLLAMA_MODEL", "qwen3:1.7b"),
+        model=os.environ.get("OLLAMA_MODEL", "qwen3:latest"),
         temperature=0,
     )
 
