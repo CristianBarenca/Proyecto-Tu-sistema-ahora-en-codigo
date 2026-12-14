@@ -24,6 +24,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.store.memory import InMemoryStore
 from langgraph.types import Command, interrupt
+from langchain_ollama import ChatOllama
 
 AUDITORIA = []                                   # bitácora: una fila por llamada a herramienta (tu «detección»)
 USUARIO_ACTUAL = {"id": "demo"}                  # de quién es la memoria de largo plazo en esta solicitud
@@ -38,10 +39,19 @@ class Estado(TypedDict, total=False):
     messages: Annotated[list, add_messages]
 
 
+def _crear_ollama():
+    return ChatOllama(
+        model=os.environ.get("OLLAMA_MODEL", "qwen3:1.7b"),
+        temperature=0,
+    )
+
+
 def crear_llm():
+    if not os.environ.get("GEMINI_API_KEY"):
+        return _crear_ollama()
+
     from langchain_google_genai import ChatGoogleGenerativeAI
-    return ChatGoogleGenerativeAI(model=os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"),
-                                  google_api_key=os.environ["GEMINI_API_KEY"], temperature=0)
+    return ChatGoogleGenerativeAI(model=os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"), google_api_key=os.environ["GEMINI_API_KEY"], temperature=0)
 
 
 def texto_de(m):
@@ -136,7 +146,13 @@ def construir_agente(herramientas, tier, prompt, decidir=None, redactar=None, fi
     todas = list(herramientas) + herramientas_memoria(store)
     tier_total = {**tier, **TIER_MEMORIA}
     por_nombre = {h.name: h for h in todas}
-    llm_h = (llm or crear_llm()).bind_tools(todas)
+    if llm is None:
+        modelo = crear_llm()
+        llm_h = modelo.bind_tools(todas)
+        if os.environ.get("GEMINI_API_KEY"):
+            llm_h = llm_h.with_fallbacks([_crear_ollama().bind_tools(todas)])
+    else:
+        llm_h = llm.bind_tools(todas)
 
     def agente(estado: Estado):
         recientes = trim_messages(estado["messages"], max_tokens=max_mensajes, token_counter=len,

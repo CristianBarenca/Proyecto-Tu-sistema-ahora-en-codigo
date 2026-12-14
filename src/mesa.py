@@ -59,8 +59,12 @@ def _id_valido(ticket_id):
 
 @tool
 def listar_tickets_abiertos() -> list:
-	"""Lista los CVs/casos de reclutamiento pendientes de evaluar (id, asunto y candidato)."""
-	return [{"id": t["id"], "asunto": t["asunto"], "cliente": t["cliente"]} for t in TICKETS if t["estado"] == "abierto"]
+	"""Lista los CVs/casos pendientes (id, asunto, ID y nombre del candidato)."""
+	return [
+		{"id": t["id"], "asunto": t["asunto"], "cliente": t["cliente"],
+		 "nombre": CLIENTES.get(t["cliente"], {}).get("nombre")}
+		for t in TICKETS if t["estado"] == "abierto"
+	]
 
 @tool
 def leer_ticket(ticket_id: str) -> dict:

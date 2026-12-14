@@ -6,8 +6,6 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from dotenv import load_dotenv
 load_dotenv(AQUI.parent / ".env")                     # las llaves vienen del .env (que NO se sube a GitHub)
-if not os.environ.get("GEMINI_API_KEY"):
-    sys.exit("Falta GEMINI_API_KEY: copia env_example a .env y pega TU llave de Gemini.")
 
 import motor
 import p2_diseno as p2, p3_herramientas as p3, p5_controles as p5

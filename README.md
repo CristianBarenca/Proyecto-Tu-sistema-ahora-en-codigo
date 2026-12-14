@@ -18,8 +18,10 @@ El proceso de reclutamiento de talento de TI requiere una validación manual int
 ## Instalación (paso a paso)
 1. `python -m venv .venv`
 2. Activa el entorno: `source .venv/bin/activate` (macOS/Linux) o `.venv\Scripts\activate` (Windows)
-3. `pip install -r requirements.txt`
-4. Copia `env_example` a `.env` y pega TU llave de Gemini (el archivo `.env` NO se sube: está en `.gitignore`)
+3. Clona el repositorio: git clone https://github.com/CristianBarenca/Proyecto-Tu-sistema-ahora-en-codigo.git
+4. Abrimos el espacio de trabajo: cd Proyecto-Tu-sistema-ahora-en-codigo
+3. Instalamos las librerias requeridas:`pip install -r requirements.txt`
+4. Copia `env_example` a `.env` y pega TU llave de Gemini si tienes una (el archivo `.env` NO se sube: está en `.gitignore`). Para usarlo sin internet, instala Ollama y descarga el modelo con `ollama pull qwen3:1.7b`.
 5. **Arranque:** `python src/main.py`
 
 ## Servicios externos
@@ -29,7 +31,7 @@ El proceso de reclutamiento de talento de TI requiere una validación manual int
 | Documentación de LangChain (servidor MCP) | MCP | Verificar mejores prácticas o resolver dudas técnicas de los candidatos sobre LangChain. |
 
 ## Modelo y proveedor
-Gemini (`gemini-3.1-flash-lite`), nivel gratuito.
+Gemini (`gemini-3.1-flash-lite`) es el modelo principal cuando hay una llave configurada. Si Gemini no está disponible (por ejemplo, sin internet), el agente usa Ollama local con `qwen3:1.7b`, que admite mejor el uso de herramientas de la mesa (configurable con `OLLAMA_MODEL`). Ollama debe estar instalado, en ejecución y tener el modelo descargado.
 
 ## Estructura
 `src/` código (p1 a p5 = una sección de la rúbrica cada uno) · `reporte/` evidencia generada · `.gitignore` · `env_example` · `requirements.txt`
